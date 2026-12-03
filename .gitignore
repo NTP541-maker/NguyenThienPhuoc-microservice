@@ -1,6 +1,27 @@
-﻿target/
-.mvn/
+# Java / Maven
+**/target/
+*.class
 *.log
+.mvn/
+
+# Java IDEs
 .idea/
 .vscode/
 *.iml
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Node.js
+**/node_modules/
+**/dist/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Operating systems
+.DS_Store
+Thumbs.db

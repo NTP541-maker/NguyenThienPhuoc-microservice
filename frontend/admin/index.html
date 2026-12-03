@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f04438">
+  <title>Giao Hàng Nhanh | Trung tâm điều hành</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Giao Hàng Nhanh - Trang chủ">
+        <span class="brand-mark">GHN</span>
+        <span><strong>Giao Hàng Nhanh</strong><small>LOGISTICS PLATFORM</small></span>
+      </a>
+      <div class="workspace-label">VẬN HÀNH</div>
+      <nav class="navigation" aria-label="Điều hướng chính">
+        <button class="nav-link active" data-page="overview"><span class="nav-icon">⌂</span>Tổng quan</button>
+        <button class="nav-link" data-page="orders"><span class="nav-icon">▤</span>Đơn vận chuyển <span class="nav-count" id="ordersNavCount">0</span></button>
+        <button class="nav-link" data-page="dispatch"><span class="nav-icon">⇄</span>Điều phối</button>
+        <div class="workspace-label nav-section-label">DANH MỤC</div>
+        <button class="nav-link" data-page="drivers"><span class="nav-icon">♙</span>Tài xế</button>
+        <button class="nav-link" data-page="vehicles"><span class="nav-icon">▰</span>Phương tiện</button>
+        <button class="nav-link" data-page="tracking"><span class="nav-icon">◎</span>Tra cứu hành trình</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">?</span><div><strong>Cần hỗ trợ?</strong><small>Xem hướng dẫn vận hành</small></div><span>›</span></div>
+        <div class="user-card"><div class="avatar">NP</div><div class="user-details"><strong>Nguyễn Phước</strong><small>Quản trị viên</small></div><button class="more-button" aria-label="Tùy chọn tài khoản">···</button></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Mở menu">☰</button>
+        <div class="breadcrumbs"><span>Trang chủ</span><b>/</b><strong id="breadcrumbCurrent">Tổng quan</strong></div>
+        <div class="topbar-actions">
+          <div class="system-status"><i></i><span id="apiStatus">Đang kiểm tra kết nối</span></div>
+          <button class="icon-button notification-button" aria-label="Thông báo">♧<i></i></button>
+          <div class="top-avatar">NP</div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page-section active" id="page-overview">
+          <div class="page-heading">
+            <div><p class="eyebrow" id="todayLabel">TRUNG TÂM ĐIỀU HÀNH</p><h1>Chào buổi sáng, Phước <span class="wave">✦</span></h1><p class="subheading">Tình hình vận hành giao hàng của bạn hôm nay.</p></div>
+            <button class="button button-primary" data-action="new-order"><span>＋</span> Tạo đơn mới</button>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Tổng đơn hàng</span><span class="stat-icon icon-red">▤</span></div><strong id="statTotal">—</strong><div class="stat-foot"><span class="stat-neutral">Tất cả đơn đã ghi nhận</span></div></article>
+            <article class="stat-card"><div class="stat-top"><span>Chờ xử lý</span><span class="stat-icon icon-amber">◷</span></div><strong id="statPending">—</strong><div class="stat-foot"><span class="stat-neutral">Cần được điều phối</span></div></article>
+            <article class="stat-card"><div class="stat-top"><span>Đang vận chuyển</span><span class="stat-icon icon-blue">➤</span></div><strong id="statTransit">—</strong><div class="stat-foot"><span class="stat-neutral">Đang trên hành trình</span></div></article>
+            <article class="stat-card"><div class="stat-top"><span>Tài xế sẵn sàng</span><span class="stat-icon icon-green">♙</span></div><strong id="statDrivers">—</strong><div class="stat-foot"><span class="stat-neutral">Trong danh sách tài xế</span></div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel orders-panel">
+              <div class="panel-heading"><div><h2>Đơn hàng gần đây</h2><p>Cập nhật mới nhất từ hệ thống</p></div><button class="text-button" data-page-link="orders">Xem tất cả <span>→</span></button></div>
+              <div class="table-wrap"><table><thead><tr><th>MÃ ĐƠN</th><th>NGƯỜI NHẬN</th><th>ĐỊA CHỈ GIAO</th><th>TRẠNG THÁI</th><th>CƯỚC PHÍ</th></tr></thead><tbody id="recentOrders"></tbody></table></div>
+              <div class="empty-state hidden" id="recentEmpty"><span>▤</span><strong>Chưa có đơn hàng</strong><p>Tạo đơn đầu tiên để bắt đầu quản lý giao vận.</p><button class="button button-outline" data-action="new-order">Tạo đơn hàng</button></div>
+            </article>
+            <article class="panel quick-panel">
+              <div class="panel-heading"><div><h2>Tác vụ nhanh</h2><p>Lối tắt vận hành thường dùng</p></div></div>
+              <button class="quick-action" data-action="new-order"><span class="quick-icon quick-red">＋</span><span><strong>Tạo đơn giao hàng</strong><small>Khởi tạo yêu cầu vận chuyển mới</small></span><b>→</b></button>
+              <button class="quick-action" data-page-link="dispatch"><span class="quick-icon quick-blue">⇄</span><span><strong>Phân công giao hàng</strong><small>Gán tài xế và phương tiện</small></span><b>→</b></button>
+              <button class="quick-action" data-page-link="tracking"><span class="quick-icon quick-green">◎</span><span><strong>Tra cứu hành trình</strong><small>Kiểm tra tình trạng đơn hàng</small></span><b>→</b></button>
+              <div class="service-note"><span class="service-note-icon">✦</span><div><strong>Vận hành thông suốt</strong><p>Kết nối dịch vụ được cập nhật theo trạng thái API.</p></div></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page-section" id="page-orders">
+          <div class="page-heading"><div><p class="eyebrow">QUẢN LÝ VẬN ĐƠN</p><h1>Đơn vận chuyển</h1><p class="subheading">Tiếp nhận và theo dõi các yêu cầu giao hàng.</p></div><button class="button button-primary" data-action="new-order"><span>＋</span> Tạo đơn mới</button></div>
+          <article class="panel data-panel">
+            <div class="toolbar"><div class="search-box"><span>⌕</span><input id="orderSearch" type="search" placeholder="Tìm mã đơn, người nhận, số điện thoại..."></div><select id="orderFilter" aria-label="Lọc trạng thái"><option value="">Tất cả trạng thái</option><option value="NEW">Mới tạo</option><option value="CONFIRMED">Đã xác nhận</option><option value="PICKUP_PENDING">Chờ lấy hàng</option><option value="IN_TRANSIT">Đang vận chuyển</option><option value="DELIVERING">Đang giao</option><option value="DELIVERED">Giao thành công</option><option value="FAILED">Giao thất bại</option><option value="CANCELLED">Đã hủy</option></select><button class="button button-outline" id="refreshOrders">↻ Làm mới</button></div>
+            <div class="table-wrap"><table><thead><tr><th>MÃ ĐƠN</th><th>NGƯỜI GỬI</th><th>NGƯỜI NHẬN</th><th>ĐIỂM GIAO</th><th>KHỐI LƯỢNG</th><th>TRẠNG THÁI</th><th>CƯỚC PHÍ</th><th>COD</th><th></th></tr></thead><tbody id="ordersTable"></tbody></table></div>
+            <div class="empty-state hidden" id="ordersEmpty"><span>▤</span><strong>Không tìm thấy đơn hàng</strong><p>Thử thay đổi nội dung tìm kiếm hoặc tạo đơn mới.</p></div>
+          </article>
+        </section>
+
+        <section class="page-section" id="page-dispatch">
+          <div class="page-heading"><div><p class="eyebrow">ĐIỀU PHỐI VẬN HÀNH</p><h1>Phân công giao hàng</h1><p class="subheading">Theo dõi đơn được gán cho tài xế và phương tiện.</p></div><button class="button button-primary" data-action="new-assignment"><span>＋</span> Tạo phân công</button></div>
+          <article class="panel data-panel"><div class="toolbar"><div class="panel-heading compact"><div><h2>Danh sách phân công</h2><p>Quản lý các chuyến giao hàng đã lập</p></div></div><button class="button button-outline" id="refreshAssignments">↻ Làm mới</button></div>
+            <div class="table-wrap"><table><thead><tr><th>MÃ PHÂN CÔNG</th><th>MÃ ĐƠN</th><th>TÀI XẾ</th><th>PHƯƠNG TIỆN</th><th>THỜI GIAN</th><th>TRẠNG THÁI</th><th></th></tr></thead><tbody id="assignmentsTable"></tbody></table></div>
+            <div class="empty-state hidden" id="assignmentsEmpty"><span>⇄</span><strong>Chưa có phân công</strong><p>Tạo phân công sau khi có tài xế và phương tiện sẵn sàng.</p></div>
+          </article>
+        </section>
+
+        <section class="page-section" id="page-drivers">
+          <div class="page-heading"><div><p class="eyebrow">QUẢN LÝ NGUỒN LỰC</p><h1>Tài xế</h1><p class="subheading">Danh sách và trạng thái sẵn sàng của đội ngũ giao nhận.</p></div><button class="button button-primary" data-action="new-driver"><span>＋</span> Thêm tài xế</button></div>
+          <article class="panel data-panel"><div class="toolbar"><div class="search-box"><span>⌕</span><input id="driverSearch" type="search" placeholder="Tìm theo tên, số điện thoại, giấy phép..."></div><button class="button button-outline" id="refreshDrivers">↻ Làm mới</button></div>
+            <div class="table-wrap"><table><thead><tr><th>TÀI XẾ</th><th>SỐ ĐIỆN THOẠI</th><th>GIẤY PHÉP</th><th>TRẠNG THÁI</th><th></th></tr></thead><tbody id="driversTable"></tbody></table></div>
+            <div class="empty-state hidden" id="driversEmpty"><span>♙</span><strong>Chưa có tài xế</strong><p>Thêm hồ sơ tài xế để sẵn sàng phân công.</p></div>
+          </article>
+        </section>
+
+        <section class="page-section" id="page-vehicles">
+          <div class="page-heading"><div><p class="eyebrow">QUẢN LÝ NGUỒN LỰC</p><h1>Phương tiện</h1><p class="subheading">Quản lý phương tiện và năng lực vận chuyển.</p></div><button class="button button-primary" data-action="new-vehicle"><span>＋</span> Thêm phương tiện</button></div>
+          <article class="panel data-panel"><div class="toolbar"><div class="search-box"><span>⌕</span><input id="vehicleSearch" type="search" placeholder="Tìm theo biển số hoặc loại xe..."></div><button class="button button-outline" id="refreshVehicles">↻ Làm mới</button></div>
+            <div class="table-wrap"><table><thead><tr><th>BIỂN SỐ</th><th>LOẠI PHƯƠNG TIỆN</th><th>TẢI TRỌNG</th><th>TRẠNG THÁI</th><th></th></tr></thead><tbody id="vehiclesTable"></tbody></table></div>
+            <div class="empty-state hidden" id="vehiclesEmpty"><span>▰</span><strong>Chưa có phương tiện</strong><p>Thêm phương tiện để hỗ trợ điều phối giao hàng.</p></div>
+          </article>
+        </section>
+
+        <section class="page-section" id="page-tracking">
+          <div class="page-heading"><div><p class="eyebrow">TRA CỨU VẬN ĐƠN</p><h1>Hành trình đơn hàng</h1><p class="subheading">Tra cứu thông tin vận đơn theo mã đơn hàng.</p></div></div>
+          <article class="panel tracking-search-panel"><form id="trackingForm" class="tracking-form"><label for="trackingId">Mã đơn hàng</label><div class="tracking-input-row"><input id="trackingId" type="number" min="1" placeholder="Ví dụ: 10001" required><button class="button button-primary">Tra cứu <span>→</span></button></div><small>Nhập mã đơn được tạo từ hệ thống để xem trạng thái hiện tại.</small></form></article>
+          <div id="trackingResult" class="tracking-result hidden"></div>
+        </section>
+      </div>
+      <footer class="footer"><span>Giao Hàng Nhanh · Bản mô phỏng Lab 03</span><span>TRUNG TÂM ĐIỀU HÀNH <i></i></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><p class="eyebrow">THÔNG TIN VẬN HÀNH</p><h2 id="modalTitle">Tạo mới</h2></div><button class="icon-button" id="modalClose" aria-label="Đóng">×</button></div>
+      <form id="modalForm"><div class="modal-body" id="modalFields"></div><div class="modal-footer"><button type="button" class="button button-outline" id="modalCancel">Hủy</button><button type="submit" class="button button-primary" id="modalSubmit">Lưu thông tin</button></div></form>
+    </section>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+</body>
+</html>
